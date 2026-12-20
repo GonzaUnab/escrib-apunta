@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <!-- Para que se vea bien en el celular -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mis Cuadernos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Encabezado con el título y los botones principales -->
+  <header>
+    <h1>📚 Mis Cuadernos</h1>
+    <div>
+      <button id="btnTema" class="secundario">🌙</button>
+      <button id="btnNueva">+ Nueva materia</button>
+    </div>
+  </header>
+
+  <!-- Buscador global de apuntes -->
+  <div class="buscador">
+    <input type="text" id="buscador" placeholder="🔎 Buscar en todos tus apuntes...">
+    <div id="resultados"></div>
+  </div>
+
+  <!-- Copia de seguridad de todos tus cuadernos -->
+  <div class="copia">
+    <button id="btnDescargar" class="secundario">⬇️ Descargar copia</button>
+    <label class="btnArchivo">⬆️ Restaurar copia
+      <input type="file" id="archivoCopia" accept=".json" hidden>
+    </label>
+  </div>
+
+  <!-- Formulario para crear una materia nueva, arranca oculto -->
+  <form id="formMateria" class="oculto">
+    <input type="text" id="nombre" placeholder="Nombre de la materia" required>
+    <input type="color" id="color" value="#7c3aed">
+    <select id="tipo">
+      <option value="rayada">Hoja rayada</option>
+      <option value="cuadriculada">Hoja cuadriculada</option>
+      <option value="lisa">Hoja lisa</option>
+    </select>
+    <button type="submit">Crear cuaderno</button>
+  </form>
+
+  <!-- Acá se dibujan las tapas de los cuadernos -->
+  <main id="listaMaterias"></main>
+
+  <!-- Vista de un cuaderno abierto, arranca oculta -->
+  <section id="vistaCuaderno" class="oculto">
+
+    <!-- Barra superior: volver, título y hojas -->
+    <div class="barraCuaderno">
+      <button id="btnVolver" class="secundario">← Volver</button>
+      <h2 id="tituloMateria"></h2>
+      <button id="btnNuevaHoja">+ Nueva hoja</button>
+      <button id="btnBorrarHoja" class="secundario">🗑️ Borrar hoja</button>
+    </div>
+
+    <!-- Botoncitos con los títulos de cada hoja -->
+    <div id="listaHojas"></div>
+
+
+    <!-- Herramientas: marcador, dictado, traductor, imagen y PDF -->
+    <div class="herramientas">
+            <button class="btnFormato" data-comando="bold" title="Negrita"><b>B</b></button>
+      <button class="btnFormato" data-comando="italic" title="Cursiva"><i>I</i></button>
+      <button class="btnFormato" data-comando="underline" title="Subrayado"><u>U</u></button>
+      <span>🖍️</span>
+      <button class="colorMarcador" data-color="#fef08a" style="background:#fef08a" title="Amarillo"></button>
+      <button class="colorMarcador" data-color="#bbf7d0" style="background:#bbf7d0" title="Verde"></button>
+      <button class="colorMarcador" data-color="#fbcfe8" style="background:#fbcfe8" title="Rosa"></button>
+      <button class="colorMarcador" data-color="#bae6fd" style="background:#bae6fd" title="Celeste"></button>
+      <button id="btnDesmarcar" class="secundario">Borrar marca</button>
+
+      <select id="idiomaDictado">
+        <option value="es-AR">🎤 Español</option>
+        <option value="en-US">🎤 English</option>
+      </select>
+      <button id="btnDictar" class="secundario">🎤 Dictar</button>
+
+      <select id="direccionTraduccion">
+        <option value="es|en">Español → Inglés</option>
+        <option value="en|es">Inglés → Español</option>
+      </select>
+      <button id="btnTraducir" class="secundario">🌐 Traducir</button>
+
+      <label class="btnArchivo">🖼️ Imagen
+        <input type="file" id="archivoImagen" accept="image/*" hidden>
+      </label>
+      <button id="btnExportar" class="secundario">📄 Exportar PDF</button>
+
+            <button id="btnRepaso">🧠 Repaso de lo marcado</button>
+    </div>
+
+        <!-- Acá aparece el resumen con todo lo marcado de la materia -->
+    <div id="repaso" class="oculto">
+    <div class="repasoTitulo">
+        <h3>🧠 Lo importante de esta materia</h3>
+        <button id="btnCerrarRepaso" class="secundario">✖ Cerrar</button>
+    </div>
+    <div id="listaRepaso"></div>
+    </div>
+
+    <!-- La hoja de papel donde escribís -->
+    <div class="hojaPapel rayada">
+      <input type="text" id="tituloHoja" placeholder="Título de la clase">
+      <small id="fechaHoja"></small>
+      <!-- Es un div editable, así puede guardar el marcador de colores -->
+      <div id="contenidoHoja" contenteditable="true" data-placeholder="Escribí acá, dictá, o pegá una imagen con Ctrl + V..."></div>
+      <!-- Acá aparecen las imágenes pegadas -->
+      <div id="galeria"></div>
+      <!-- Acá aparece la traducción -->
+      <div id="traduccion" class="oculto"></div>
+    </div>
+
+    <!-- Panel de tareas y fechas de esta materia -->
+    <div class="panelEstudio">
+      <div class="caja">
+        <h3>✅ Tareas</h3>
+        <form id="formTarea">
+          <input type="text" id="textoTarea" placeholder="Ej: Ejercicios pág. 45" required>
+          <input type="date" id="fechaTarea">
+          <button type="submit">Agregar</button>
+        </form>
+        <ul id="listaTareas"></ul>
+      </div>
+
+      <div class="caja">
+        <h3>📅 Fechas importantes</h3>
+        <form id="formFecha">
+          <input type="text" id="textoFecha" placeholder="Ej: Parcial unidad 2" required>
+          <input type="date" id="fechaImportante" required>
+          <button type="submit">Agregar</button>
+        </form>
+        <ul id="listaFechas"></ul>
+      </div>
+    </div>
+
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

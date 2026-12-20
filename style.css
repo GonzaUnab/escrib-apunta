@@ -1,0 +1,139 @@
+/* Estilos generales de toda la página */
+* { box-sizing: border-box; font-family: system-ui, sans-serif; }
+body { margin: 0; padding: 24px; min-height: 100vh; color: #111827;
+  background: linear-gradient(135deg, #ede9fe, #dbeafe); }
+.oculto { display: none !important; }
+
+/* Encabezado */
+header { max-width: 1100px; margin: 0 auto 20px; display: flex;
+  justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+header h1 { margin: 0; }
+
+/* Botones e inputs en general */
+button { background: #7c3aed; color: white; border: none; padding: 12px 18px;
+  border-radius: 999px; font-weight: 700; cursor: pointer; font-size: 15px;
+  box-shadow: 0 8px 20px rgba(124,58,237,.3); }
+button:hover { filter: brightness(1.1); }
+button.secundario { background: white; color: #111827; box-shadow: 0 8px 20px rgba(0,0,0,.08); }
+input, select { padding: 12px; border: 1px solid #ddd; border-radius: 12px; font-size: 15px; }
+
+/* Buscador global */
+.buscador { max-width: 1100px; margin: 0 auto 14px; }
+.buscador input { width: 100%; padding: 16px 20px; border-radius: 999px; border: none;
+  box-shadow: 0 10px 25px rgba(0,0,0,.08); font-size: 16px; }
+#resultados { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+#resultados button { background: white; color: #111827; text-align: left;
+  border-radius: 16px; box-shadow: 0 6px 16px rgba(0,0,0,.07); line-height: 1.4; }
+#resultados small { color: #7c3aed; font-weight: 700; }
+
+/* Botones de copia de seguridad */
+.copia { max-width: 1100px; margin: 0 auto 24px; display: flex; gap: 10px; flex-wrap: wrap; }
+.btnArchivo { background: white; color: #111827; padding: 12px 18px; border-radius: 999px;
+  font-weight: 700; cursor: pointer; box-shadow: 0 8px 20px rgba(0,0,0,.08); font-size: 15px; }
+
+/* Formulario de materia nueva */
+#formMateria { max-width: 1100px; margin: 0 auto 24px; display: flex; gap: 10px; flex-wrap: wrap;
+  background: rgba(255,255,255,.85); padding: 18px; border-radius: 20px; }
+#formMateria input[type="text"] { flex: 1; min-width: 200px; }
+
+/* Grilla de tapas de cuadernos */
+#listaMaterias { max-width: 1100px; margin: 0 auto; display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 18px; }
+.cuaderno { position: relative; color: white; border-radius: 8px 20px 20px 8px;
+  padding: 28px 20px; min-height: 240px; cursor: pointer;
+  box-shadow: 0 16px 30px rgba(0,0,0,.2); border-left: 12px solid rgba(0,0,0,.25); }
+.cuaderno:hover { transform: translateY(-4px); }
+.cuaderno h3 { font-size: 26px; margin: 30px 0 6px; }
+.cuaderno p { opacity: .8; text-transform: capitalize; }
+.btnBorrar { position: absolute; top: 10px; right: 10px; padding: 6px 10px;
+  background: rgba(255,255,255,.2); box-shadow: none; }
+
+/* Vista del cuaderno abierto */
+#vistaCuaderno { max-width: 1100px; margin: 0 auto; }
+.barraCuaderno { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.barraCuaderno h2 { flex: 1; margin: 0; }
+#listaHojas { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0; }
+#listaHojas button { background: white; color: #111827; box-shadow: 0 6px 14px rgba(0,0,0,.07); }
+#listaHojas button.activa { background: #7c3aed; color: white; }
+.herramientas { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; align-items: center; }
+
+/* Marcador de colores */
+.colorMarcador { width: 34px; height: 34px; padding: 0; border-radius: 50%;
+  box-shadow: 0 4px 10px rgba(0,0,0,.15); }
+
+/* La hoja de papel */
+.hojaPapel { background-color: white; border-radius: 6px; padding: 36px 40px;
+  min-height: 600px; box-shadow: 0 20px 40px rgba(0,0,0,.12); }
+.hojaPapel.rayada { background-image: repeating-linear-gradient(white, white 31px, #dbeafe 32px); }
+.hojaPapel.cuadriculada { background-image:
+  repeating-linear-gradient(white, white 23px, #e5e7eb 24px),
+  repeating-linear-gradient(90deg, transparent, transparent 23px, #e5e7eb 24px); }
+#tituloHoja { width: 100%; border: none; font-size: 28px; font-weight: 800;
+  background: transparent; padding: 0; outline: none; }
+#fechaHoja { color: #6b7280; }
+#contenidoHoja { width: 100%; min-height: 420px; border: none;
+  background: transparent; font-size: 17px; line-height: 32px; outline: none; margin-top: 10px;
+  white-space: pre-wrap; word-break: break-word; }
+#contenidoHoja:empty:before { content: attr(data-placeholder); color: #9ca3af; pointer-events: none; }
+/* El texto marcado se ve con bordes redondeados y letra oscura */
+#contenidoHoja span, #contenidoHoja font { border-radius: 4px; padding: 1px 2px; color: #111827; }
+#traduccion { background: #ede9fe; border-radius: 14px; padding: 16px; margin-top: 16px; line-height: 1.6; }
+
+/* Imágenes pegadas en la hoja */
+#galeria { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; }
+.foto { position: relative; max-width: 320px; }
+.foto img { width: 100%; border-radius: 14px; display: block; }
+.foto button { position: absolute; top: 6px; right: 6px; padding: 5px 9px; font-size: 13px; }
+
+/* Panel de tareas y fechas, abajo de la hoja */
+.panelEstudio { margin-top: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.caja { background: rgba(255,255,255,.85); border-radius: 20px; padding: 18px;
+  box-shadow: 0 12px 28px rgba(0,0,0,.08); }
+.caja h3 { margin-top: 0; }
+.caja form { display: flex; gap: 8px; flex-wrap: wrap; }
+.caja form input[type="text"] { flex: 1; min-width: 150px; }
+.caja ul { list-style: none; padding: 0; margin: 14px 0 0; display: flex; flex-direction: column; gap: 8px; }
+.caja li { background: white; border-radius: 12px; padding: 10px 12px;
+  display: flex; align-items: center; gap: 8px; }
+.caja li span { flex: 1; }
+.caja li.hecha span { text-decoration: line-through; opacity: .5; }
+.caja li small { color: #6b7280; white-space: nowrap; }
+.caja li button { padding: 5px 9px; font-size: 13px; box-shadow: none; }
+@media (max-width: 700px) { .panelEstudio { grid-template-columns: 1fr; } .hojaPapel { padding: 24px; } }
+
+/* MODO OSCURO */
+body.oscuro { background: linear-gradient(135deg, #0f172a, #1e1b4b); color: #e5e7eb; }
+body.oscuro .caja, body.oscuro .buscador input, body.oscuro #resultados button,
+body.oscuro .btnArchivo, body.oscuro .caja li, body.oscuro #formMateria,
+body.oscuro #listaHojas button, body.oscuro button.secundario { background: #1f2937; color: #e5e7eb; }
+body.oscuro .hojaPapel { background-color: #1f2937; color: #f3f4f6; background-image: none; }
+body.oscuro #tituloHoja, body.oscuro #contenidoHoja { color: #f3f4f6; }
+body.oscuro input, body.oscuro select { background: #111827; color: #e5e7eb; border-color: #374151; }
+body.oscuro #traduccion { background: #312e81; }
+
+/* Al imprimir o guardar PDF, solo se ve la hoja */
+@media print {
+  body { background: white; padding: 0; }
+  header, .buscador, .copia, #formMateria, #listaMaterias, .barraCuaderno,
+  .herramientas, #listaHojas, .panelEstudio, #traduccion, .foto button { display: none !important; }
+  .hojaPapel { box-shadow: none; min-height: auto; background: white !important; color: black !important; }
+  #tituloHoja, #contenidoHoja { color: black !important; }
+  #contenidoHoja { min-height: auto; }
+  /* Para que el marcador también salga en el PDF */
+  #contenidoHoja span { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+
+/* Botones de negrita, cursiva y subrayado */
+.btnFormato { width: 38px; height: 38px; padding: 0; background: white; color: #111827; box-shadow: 0 6px 14px rgba(0,0,0,.07); }
+
+/* Caja de repaso con lo marcado */
+#repaso { background: #fffbeb; border: 2px dashed #f59e0b; border-radius: 20px; padding: 20px; margin-bottom: 16px; }
+.repasoTitulo { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.repasoTitulo h3 { margin: 0; }
+#listaRepaso h4 { margin: 18px 0 8px; color: #92400e; }
+#listaRepaso ul { margin: 0; padding-left: 20px; line-height: 2; }
+#listaRepaso span { border-radius: 4px; padding: 1px 4px; color: #111827; }
+body.oscuro #repaso { background: #292524; }
+body.oscuro .btnFormato { background: #1f2937; color: #e5e7eb; }
+@media print { #repaso { display: none !important; } }
